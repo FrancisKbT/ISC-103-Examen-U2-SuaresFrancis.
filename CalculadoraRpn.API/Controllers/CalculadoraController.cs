@@ -29,7 +29,6 @@ namespace CalculadoraRpn.API.Controllers
                 return BadRequest(new ResponseDto<OperacionDetalleDto>
                 {
                     Status = false,
-                    StatusCode = 400,
                     Message = entidad.MensajeError ?? "La expresión RPN no es válida.",
                     Data = detalleDto
                 });
@@ -38,13 +37,12 @@ namespace CalculadoraRpn.API.Controllers
             return Ok(new ResponseDto<OperacionDetalleDto>
             {
                 Status = true,
-                StatusCode = 200,
                 Message = "Expresión evaluada correctamente.",
                 Data = detalleDto
             });
         }
 
-        [HttpGet("historial")]
+        [HttpGet("operaciones")]
         public async Task<ActionResult<ResponseDto<List<OperacionDto>>>> ObtenerHistorial()
         {
             var entidades = await _operacionService.ObtenerHistorialAsync();
@@ -53,13 +51,12 @@ namespace CalculadoraRpn.API.Controllers
             return Ok(new ResponseDto<List<OperacionDto>>
             {
                 Status = true,
-                StatusCode = 200,
                 Message = "Historial obtenido correctamente.",
                 Data = listaDto
             });
         }
 
-        [HttpGet("historial/{id:guid}")]
+        [HttpGet("operaciones/{id:guid}")]
         public async Task<ActionResult<ResponseDto<OperacionDetalleDto>>> ObtenerPorId(Guid id)
         {
             var entidad = await _operacionService.ObtenerPorIdAsync(id);
@@ -69,7 +66,6 @@ namespace CalculadoraRpn.API.Controllers
                 return NotFound(new ResponseDto<OperacionDetalleDto>
                 {
                     Status = false,
-                    StatusCode = 404,
                     Message = "No se encontró la operación solicitada.",
                     Data = null
                 });
@@ -78,13 +74,12 @@ namespace CalculadoraRpn.API.Controllers
             return Ok(new ResponseDto<OperacionDetalleDto>
             {
                 Status = true,
-                StatusCode = 200,
                 Message = "Detalle de operación obtenido correctamente.",
                 Data = OperacionMapper.ToDetalleDto(entidad)
             });
         }
 
-        [HttpDelete("historial/{id:guid}")]
+        [HttpDelete("operaciones/{id:guid}")]
         public async Task<ActionResult<ResponseDto<object>>> Eliminar(Guid id)
         {
             bool eliminado = await _operacionService.EliminarAsync(id);
@@ -94,7 +89,6 @@ namespace CalculadoraRpn.API.Controllers
                 return NotFound(new ResponseDto<object>
                 {
                     Status = false,
-                    StatusCode = 404,
                     Message = "No se encontró la operación a eliminar.",
                     Data = null
                 });
@@ -103,7 +97,6 @@ namespace CalculadoraRpn.API.Controllers
             return Ok(new ResponseDto<object>
             {
                 Status = true,
-                StatusCode = 200,
                 Message = "Operación eliminada correctamente.",
                 Data = null
             });
@@ -119,7 +112,6 @@ namespace CalculadoraRpn.API.Controllers
             return Ok(new ResponseDto<List<OperadorDto>>
             {
                 Status = true,
-                StatusCode = 200,
                 Message = "Operadores soportados obtenidos correctamente.",
                 Data = operadores
             });
